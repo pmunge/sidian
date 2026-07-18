@@ -1,0 +1,33 @@
+<!-- sidebar.component.html -->
+<div class="sidebar">
+  <div class="logo">
+    <img src="assets/images/doctor.png" alt="Trinity Logo">
+    <h2>Trinity</h2>
+  </div>
+  
+  <nav class="sidebar-nav">
+    <ul>
+      <li *ngFor="let item of menuItems" [class.active]="item.active">
+         <a [routerLink]="item.route">
+          <i class="{{item.icon}}"></i>
+         <span>{{item.name}}</span>
+         </a>
+        
+      </li>
+    </ul>
+  </nav>
+
+ 
+
+
+  
+  <div class="sidebar-footer">
+    <div class="user-profile">
+      <img src="assets/images/doctor.png" alt="User">
+      <div class="user-info">
+        <h4>{{fullName}}</h4>
+        <p>{{specialization}}</p>
+      </div>
+    </div>
+  </div>
+</div>

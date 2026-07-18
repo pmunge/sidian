@@ -1,0 +1,25 @@
+.chart-card {
+  background: #fff;
+  border-radius: 1.25rem; // rounded like dribbble
+  padding: 1rem 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+
+  // shrink chart size
+  width: 420px;  // ✅ controls width
+  height: 280px; // ✅ controls height
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  canvas {
+    width: 100% !important;  // chart follows container
+    height: 200px !important;
+  }
+}
+
+.chart-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}

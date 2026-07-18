@@ -1,0 +1,190 @@
+
+    :host {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+ 
+    .form-wrapper {
+      max-width: 860px;
+      margin: 32px auto;
+      padding: 0 16px 48px;
+    }
+ 
+    /* Header */
+    .form-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .header-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #1976d2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .header-icon mat-icon {
+      color: white;
+      font-size: 28px;
+      width: 28px;
+      height: 28px;
+    }
+    .form-header h1 {
+      margin: 0 0 4px;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #1a1a2e;
+    }
+    .form-header p {
+      margin: 0;
+      color: #666;
+      font-size: 0.9rem;
+    }
+ 
+    /* Progress */
+    .progress-bar-track {
+      height: 6px;
+      background: #e0e0e0;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #1976d2, #42a5f5);
+      border-radius: 3px;
+      transition: width 0.4s ease;
+    }
+    .progress-label {
+      font-size: 0.78rem;
+      color: #888;
+      margin-bottom: 20px;
+    }
+ 
+    /* Tabs */
+    .patient-tabs {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    ::ng-deep .patient-tabs .mat-mdc-tab-header {
+      background: #f5f7fa;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    ::ng-deep .patient-tabs .mat-mdc-tab {
+      min-width: 140px;
+    }
+    ::ng-deep .patient-tabs .mat-mdc-tab .mdc-tab__content {
+      gap: 8px;
+    }
+ 
+    /* Tab label */
+    .tab-label {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .tab-icon-done {
+      color: #43a047 !important;
+    }
+ 
+    /* Tab content */
+    .tab-content {
+      padding: 32px 28px 20px;
+    }
+ 
+    /* Section intro */
+    .section-intro {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 28px;
+      padding: 16px 20px;
+      background: #f0f4ff;
+      border-left: 4px solid #1976d2;
+      border-radius: 8px;
+    }
+    .section-intro mat-icon {
+      color: #1976d2;
+      font-size: 26px;
+      width: 26px;
+      height: 26px;
+      margin-top: 2px;
+    }
+    .section-intro h2 {
+      margin: 0 0 4px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1a1a2e;
+    }
+    .section-intro p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #555;
+    }
+ 
+    /* Grid */
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .col-4 { grid-column: span 4; }
+    .col-6 { grid-column: span 6; }
+    .col-12 { grid-column: span 12; }
+ 
+    @media (max-width: 680px) {
+      .col-4, .col-6 { grid-column: span 12; }
+    }
+ 
+    mat-form-field {
+      width: 100%;
+    }
+ 
+    /* Subsection divider */
+    .subsection-divider {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #1976d2;
+      margin: 8px 0 4px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #e3eaff;
+    }
+ 
+    /* Actions */
+    .tab-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid #f0f0f0;
+    }
+    .tab-actions.space-between {
+      justify-content: space-between;
+    }
+    .submit-btn {
+      min-width: 180px;
+    }
+ 
+    /* Validation summary */
+    .validation-summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #fff3e0;
+      border: 1px solid #ffb74d;
+      border-radius: 8px;
+      color: #e65100;
+      font-size: 0.88rem;
+      margin-top: 16px;
+    }
+  

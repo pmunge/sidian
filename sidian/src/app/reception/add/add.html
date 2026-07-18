@@ -1,0 +1,280 @@
+<div class="form-wrapper">
+  <div class="form-header">
+    <div class="header-icon">
+      <mat-icon>person_add</mat-icon>
+    </div>
+    <div>
+      <h1>Patient Registration</h1>
+      <p>Enter patient details</p>
+    </div>
+  </div>
+
+  <div class="progress-bar-track">
+    <div class="progress-bar-fill" [style.width.%]="completionPercent"></div>
+  </div>
+  <div class="progress-label">{{ completionPercent }}% complete</div>
+  <form [formGroup]="patientForm" (ngSubmit)="onSubmit()">
+    <mat-tab-group [(selectedIndex)]="activeTab" animationDuration="300ms" class="patient-tabs">
+      <!--first tab identity-->
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <mat-icon [class.tab-icon-done]="isTabValid('identity')">
+            {{ isTabValid('identity') ? 'check_circle' : 'badge' }}
+          </mat-icon>
+          <span class="tab-label">Identity</span>
+        </ng-template>
+        <div class="tab-content" formGroupName="identity">
+          <div class="section-intro">
+            <mat-icon>badge</mat-icon>
+            <div>
+              <h2>Personal Identity</h2>
+              <p>name, age, gender</p>
+            </div>
+          </div>
+          <div class="field-grid">
+            <mat-form-field appearance="outline" class="col-4">
+              <mat-label> First Name</mat-label>
+              <input matInput formControlName="firstName" placeholder="First Name" />
+              <mat-icon matPrefix>person</mat-icon>
+              <mat-error *ngIf="f['identity'].get('firstName')?.hasError('required')">
+                First Name is required
+              </mat-error>
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="col-4">
+              <mat-label> Middle Name</mat-label>
+              <input matInput formControlName="middleName" placeholder="Middle Name" />
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="col-4">
+              <mat-label> Last Name</mat-label>
+              <input matInput formControlName="lastName" placeholder="Last Name" />
+              <mat-icon matPrefix>person</mat-icon>
+              <mat-error *ngIf="f['identity'].get('lastName')?.hasError('required')">
+                Last Name is required
+              </mat-error>
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="col-4">
+              <mat-label> Date of Birth</mat-label>
+              <input matInput [matDatepicker]="dob" formControlName="dateOfBirth" />
+              <mat-datepicker-toggle matSuffix [for]="dob"></mat-datepicker-toggle>
+              <mat-datepicker #dob></mat-datepicker>
+              <mat-error *ngIf="f['identity'].get('dateOfBirth')?.hasError('required')">
+                Date of Birth is required
+              </mat-error>
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="col-4">
+              <mat-label> Gender</mat-label>
+              <mat-select formControlName="gender">
+                <mat-option value="male">Male</mat-option>
+                <mat-option value="female">Female</mat-option>
+              </mat-select>
+              <mat-icon matPrefix>wc</mat-icon>
+              <mat-error *ngIf="f['identity'].get('gender')?.hasError('required')">
+                Gender is Required
+              </mat-error>
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="col-4">
+              <mat-label> National ID</mat-label>
+              <input matInput formControlName="nationalId" placeholder="National Id" />
+              <mat-icon matPrefix>credit_card</mat-icon>
+            </mat-form-field>
+          </div>
+          <div class="tab-actions">
+            <button mat-flat-button color="primary" type="button" (click)="nextTab()">
+              Next: Contact Info <mat-icon>arrow_forward</mat-icon>
+            </button>
+          </div>
+        </div>
+      </mat-tab>
+      <!-- TAB 2: Contact -->
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <mat-icon [class.tab-icon-done]="isTabValid('contact')">
+            {{ isTabValid('contact') ? 'check_circle' : 'contacts' }}
+          </mat-icon>
+          <span class="tab-label">Contact</span>
+        </ng-template>
+
+        <div class="tab-content" formGroupName="contact">
+          <div class="section-intro">
+            <mat-icon>contacts</mat-icon>
+            <div>
+              <h2>Contact Information</h2>
+              <p>Phone numbers, email, address and next of kin</p>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <mat-form-field appearance="outline" class="col-6">
+              <mat-label>Primary Phone</mat-label>
+              <input matInput formControlName="phonePrimary" placeholder="+254 7XX XXX XXX" />
+              <mat-icon matPrefix>phone</mat-icon>
+              <mat-error *ngIf="f['contact'].get('phonePrimary')?.hasError('required')">
+                Primary phone is required
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="col-6">
+              <mat-label>Secondary Phone</mat-label>
+              <input matInput formControlName="phoneSecondary" placeholder="Optional" />
+              <mat-icon matPrefix>phone_in_talk</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="col-12">
+              <mat-label>Email Address</mat-label>
+              <input matInput type="email" formControlName="email" placeholder="john@example.com" />
+              <mat-icon matPrefix>email</mat-icon>
+              <mat-error *ngIf="f['contact'].get('email')?.hasError('email')">
+                Enter a valid email address
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="col-12">
+              <mat-label>Street Address</mat-label>
+              <input matInput formControlName="address" placeholder="e.g. 14 Ngong Road" />
+              <mat-icon matPrefix>home</mat-icon>
+              <mat-error *ngIf="f['contact'].get('address')?.hasError('required')">
+                Address is required
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="col-6">
+              <mat-label>City / Town</mat-label>
+              <input matInput formControlName="city" placeholder="e.g. Nairobi" />
+              <mat-icon matPrefix>location_city</mat-icon>
+              <mat-error *ngIf="f['contact'].get('city')?.hasError('required')">
+                City is required
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="col-6">
+              <mat-label>Region / County</mat-label>
+              <input matInput formControlName="region" placeholder="e.g. Nairobi County" />
+              <mat-icon matPrefix>map</mat-icon>
+            </mat-form-field>
+
+            <div class="subsection-divider col-12">
+              <mat-icon>emergency</mat-icon>
+              <span>Next of Kin</span>
+            </div>
+
+            <mat-form-field appearance="outline" class="col-6">
+              <mat-label>Next of Kin Name</mat-label>
+              <input matInput formControlName="nextOfKinName" placeholder="Full name" />
+              <mat-icon matPrefix>supervisor_account</mat-icon>
+              <mat-error *ngIf="f['contact'].get('nextOfKinName')?.hasError('required')">
+                Next of kin name is required
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="col-6">
+              <mat-label>Next of Kin Phone</mat-label>
+              <input matInput formControlName="nextOfKinPhone" placeholder="+254 7XX XXX XXX" />
+              <mat-icon matPrefix>phone_forwarded</mat-icon>
+              <mat-error *ngIf="f['contact'].get('nextOfKinPhone')?.hasError('required')">
+                Next of kin phone is required
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="tab-actions space-between">
+            <button mat-stroked-button type="button" (click)="prevTab()">
+              <mat-icon>arrow_back</mat-icon> Back
+            </button>
+            <button mat-flat-button color="primary" type="button" (click)="nextTab()">
+              Next: Medical Info <mat-icon>arrow_forward</mat-icon>
+            </button>
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- ─── TAB 3: Medical Snapshot ─── -->
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <mat-icon [class.tab-icon-done]="isTabValid('medicalSnapshot')">
+            {{ isTabValid('medicalSnapshot') ? 'check_circle' : 'medical_services' }}
+          </mat-icon>
+          <span class="tab-label">Medical</span>
+        </ng-template>
+
+        <div class="tab-content" formGroupName="medicalSnapshot">
+          <div class="section-intro">
+            <mat-icon>medical_services</mat-icon>
+            <div>
+              <h2>Medical Snapshot</h2>
+              <p>Allergies, conditions, medications and special needs</p>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <mat-form-field appearance="outline" class="col-12">
+              <mat-label>Allergies</mat-label>
+              <textarea
+                matInput
+                formControlName="allergies"
+                rows="3"
+                placeholder="e.g. Penicillin, Peanuts, Latex — or 'None known'"
+              ></textarea>
+              <mat-icon matPrefix>warning_amber</mat-icon>
+              <mat-hint>Separate multiple allergies with commas</mat-hint>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="col-12">
+              <mat-label>Chronic Conditions</mat-label>
+              <textarea
+                matInput
+                formControlName="chronicConditions"
+                rows="3"
+                placeholder="e.g. Type 2 Diabetes, Hypertension — or 'None'"
+              ></textarea>
+              <mat-icon matPrefix>monitor_heart</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="col-12">
+              <mat-label>Current Medications</mat-label>
+              <textarea
+                matInput
+                formControlName="currentMedications"
+                rows="3"
+                placeholder="e.g. Metformin 500mg daily, Atorvastatin 20mg — or 'None'"
+              ></textarea>
+              <mat-icon matPrefix>medication</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="col-12">
+              <mat-label>Special Needs / Accessibility Requirements</mat-label>
+              <textarea
+                matInput
+                formControlName="specialNeeds"
+                rows="3"
+                placeholder="e.g. Wheelchair access, Sign language interpreter — or 'None'"
+              ></textarea>
+              <mat-icon matPrefix>accessible</mat-icon>
+            </mat-form-field>
+          </div>
+
+          <!-- Validation summary before submit -->
+          <div class="validation-summary" *ngIf="patientForm.invalid && submitAttempted">
+            <mat-icon>error_outline</mat-icon>
+            <span>Please fix the errors in highlighted tabs before submitting.</span>
+          </div>
+
+          <div class="tab-actions space-between">
+            <button mat-stroked-button type="button" (click)="prevTab()">
+              <mat-icon>arrow_back</mat-icon> Back
+            </button>
+            <button
+              mat-flat-button
+              color="primary"
+              type="submit"
+              [disabled]="isSubmitting"
+              class="submit-btn"
+            >
+              <mat-icon>{{ isSubmitting ? 'hourglass_top' : 'save' }}</mat-icon>
+              {{ isSubmitting ? 'Saving…' : 'Register Patient' }}
+            </button>
+          </div>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </form>
+</div>

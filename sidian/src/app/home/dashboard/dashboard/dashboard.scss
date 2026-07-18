@@ -1,0 +1,23 @@
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px; // adjust to your sidebar size
+  flex-shrink: 0;
+  background: #1e1e2f;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 10;
+}
+
+.dashboard-content {
+  margin-left: 250px; // ✅ same as sidebar width
+  padding: 2rem;
+  flex: 1;
+  background: #f9fafb;
+  z-index: 1;
+}
